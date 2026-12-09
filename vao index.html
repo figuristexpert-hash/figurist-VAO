@@ -28,7 +28,6 @@ function toast(t){const e=document.createElement('div');e.textContent=t;e.classN
 function shrink(f,size,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,size,size);cb(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)}
 function modal(h){closeM();const m=document.createElement('div');m.id='m';m.className='fixed inset-0 z-40 flex items-end justify-center';m.style.background='#12263f99';m.innerHTML=`<div class="bg-white w-full max-w-md rounded-t-2xl p-4 max-h-[85vh] overflow-auto">${h}<button class="b g w-full mt-3" onclick="closeM()">Закрыть</button></div>`;document.body.append(m)}
 const closeM=()=>$('#m')?.remove();
-
 async function loadSet(){const{data}=await db.from('app_settings').select('*').eq('id',1).maybeSingle();S.set=data||{}}
 async function loadSt(){const{data,error}=await db.from('students').select('*').order('name');if(error)toast('Ошибка базы: '+error.message);S.st=data||[]}
 async function login(code){
